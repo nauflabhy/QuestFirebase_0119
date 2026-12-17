@@ -7,7 +7,7 @@ data class Siswa(
     val telpon: String = ""
 )
 
-data class DetaiSiswa(
+data class DetailSiswa(
     val id: Long = 0,
     val nama: String = "",
     val alamat: String = "",
@@ -15,10 +15,10 @@ data class DetaiSiswa(
 )
 
 fun DetailSiswa.toDataSiswa(): Siswa = Siswa(id, nama, alamat, telpon)
-fun Siswa.toDetailSiswa(): DetaiSiswa = DetaiSiswa(id, nama, alamat, telpon)
+fun Siswa.toDetailSiswa(): DetailSiswa = DetailSiswa(id, nama, alamat, telpon)
 
 data class UIStateSiswa(
-    val detailSiswa: DetaiSiswa = DetaiSiswa(),
+    val detailSiswa: DetailSiswa = DetailSiswa(),
     val isEntryValid: Boolean = false
 )
 
