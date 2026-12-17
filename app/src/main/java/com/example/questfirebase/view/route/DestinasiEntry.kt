@@ -1,6 +1,5 @@
-package com.example.questfirebase.view.Route
+package com.example.questfirebase.view.route
 
-import com.example.questfirebase.view.Route.DestinasiNavigasi
 import com.example.questfirebase.R
 
 object DestinasiEntry : DestinasiNavigasi {

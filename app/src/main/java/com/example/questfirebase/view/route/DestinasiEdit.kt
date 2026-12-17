@@ -1,7 +1,6 @@
-package com.example.questfirebase.view.Route
+package com.example.questfirebase.view.route
 
 import com.example.questfirebase.R
-import com.example.questfirebase.view.Route.DestinasiNavigasi
 
 object DestinasiEdit: DestinasiNavigasi {
     override val route = "item_edit"
