@@ -1,5 +1,6 @@
 package com.example.questfirebase.view.viewmodel
 
+import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -8,7 +9,6 @@ import androidx.lifecycle.viewModelScope
 import com.example.questfirebase.modeldata.Siswa
 import com.example.questfirebase.repositori.RepositorySiswa
 import kotlinx.coroutines.launch
-import java.io.IOException
 
 sealed interface StatusUiSiswa {
     data class Success(val siswa: List<Siswa> = listOf()) : StatusUiSiswa
@@ -28,10 +28,10 @@ class HomeViewModel(private val repositorySiswa: RepositorySiswa) : ViewModel() 
         viewModelScope.launch {
             statusUiSiswa = StatusUiSiswa.Loading
             statusUiSiswa = try {
-                StatusUiSiswa.Success(repositorySiswa.getDataSiswa())
-            } catch (e: IOException) {
-                StatusUiSiswa.Error
+                val list = repositorySiswa.getDataSiswa()
+                StatusUiSiswa.Success(list)
             } catch (e: Exception) {
+                Log.e("HomeViewModel", "Error loading siswa: ${e.message}", e)
                 StatusUiSiswa.Error
             }
         }
