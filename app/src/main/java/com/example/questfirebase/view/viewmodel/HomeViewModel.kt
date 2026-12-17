@@ -1,6 +1,8 @@
 package com.example.questfirebase.view.viewmodel
 
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.questfirebase.modeldata.Siswa
@@ -14,23 +16,22 @@ sealed interface StatusUiSiswa {
     object Loading : StatusUiSiswa
 }
 
-class HomeViewModel(private val repositorySiswa: RepositorySiswa): ViewModel() {
+class HomeViewModel(private val repositorySiswa: RepositorySiswa) : ViewModel() {
     var statusUiSiswa: StatusUiSiswa by mutableStateOf(StatusUiSiswa.Loading)
         private set
 
-    init{
+    init {
         loadSiswa()
     }
 
-    fun loadSiswa(){
+    fun loadSiswa() {
         viewModelScope.launch {
             statusUiSiswa = StatusUiSiswa.Loading
             statusUiSiswa = try {
                 StatusUiSiswa.Success(repositorySiswa.getDataSiswa())
-            }catch (e: IOException){
+            } catch (e: IOException) {
                 StatusUiSiswa.Error
-            }
-            catch (e:Exception){
+            } catch (e: Exception) {
                 StatusUiSiswa.Error
             }
         }
