@@ -13,7 +13,6 @@ class EntryViewModel(private val repositorySiswa: RepositorySiswa) : ViewModel()
     var uiStateSiswa by mutableStateOf(UIStateSiswa())
         private set
 
-    /* Fungsi untuk memvalidasi input */
     private fun validasiInput(uiState: DetailSiswa = uiStateSiswa.detailSiswa): Boolean {
         return with(uiState) {
             nama.isNotBlank() && alamat.isNotBlank() && telpon.isNotBlank()
@@ -21,17 +20,19 @@ class EntryViewModel(private val repositorySiswa: RepositorySiswa) : ViewModel()
     }
 
     fun updateUiState(detailSiswa: DetailSiswa) {
-        uiStateSiswa =
-            UIStateSiswa(
-                detailSiswa = detailSiswa,
-                isEntryValid = validasiInput(detailSiswa)
-            )
+        uiStateSiswa = UIStateSiswa(
+            detailSiswa = detailSiswa,
+            isEntryValid = validasiInput(detailSiswa)
+        )
     }
 
-    /* Fungsi untuk menyimpan data yang di-entry */
     suspend fun addSiswa() {
-        if (validasiInput()) {
-            repositorySiswa.postDataSiswa(uiStateSiswa.detailSiswa.toDataSiswa())
+        try {
+            if (validasiInput()) {
+                repositorySiswa.postDataSiswa(uiStateSiswa.detailSiswa.toDataSiswa())
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 }
